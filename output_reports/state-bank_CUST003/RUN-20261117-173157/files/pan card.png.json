@@ -1,0 +1,47 @@
+{
+  "file": "pan card.png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 728987,
+    "dimensions": "768x1020",
+    "text_extraction": "VLM_OCR"
+  },
+  "pii_found": [
+    {
+      "type": "EMAIL_ADDRESS",
+      "category": "CONTACT_DETAILS",
+      "count": 1,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX"
+      ]
+    },
+    {
+      "type": "PAN",
+      "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+      "count": 1,
+      "confidence": 0.99,
+      "detected_by": [
+        "REGEX",
+        "VALIDATOR",
+        "CONTEXT"
+      ]
+    },
+    {
+      "type": "PERSON_NAME",
+      "category": "IDENTITY_PERSONAL_DETAILS",
+      "count": 2,
+      "confidence": 0.93,
+      "detected_by": [
+        "CONTEXT",
+        "REGEX",
+        "NER"
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

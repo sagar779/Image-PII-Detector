@@ -1,0 +1,25 @@
+2026-11-17 16:27:10,695 INFO    c2.run: ================================================================
+2026-11-17 16:27:10,699 INFO    c2.run:   Privacy Data Mapper (C2) - Image / Document PII Scan
+2026-11-17 16:27:10,701 INFO    c2.run: ================================================================
+2026-11-17 16:27:10,702 INFO    c2.run: Customer:  Acme Bank (CUST001)
+2026-11-17 16:27:10,703 INFO    c2.run: Run ID:    RUN-20261117-162653
+2026-11-17 16:27:10,707 INFO    c2.run: Target:    Generated image 1 (1).png
+2026-11-17 16:27:10,709 INFO    c2.run: ----------------------------------------------------------------
+2026-11-17 16:27:10,804 INFO    c2.run: Discovered 1 file(s)
+2026-11-17 16:27:13,891 DEBUG   pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\sagar\\AppData\\Local\\Temp\\tess_435ezyp4_input.PNG', 'C:\\Users\\sagar\\AppData\\Local\\Temp\\tess_435ezyp4', '-l', 'eng+hin', '-c', 'tessedit_create_tsv=1']
+2026-11-17 16:27:16,311 DEBUG   pytesseract: ['C:\\Program Files\\Tesseract-OCR\\tesseract.exe', 'C:\\Users\\sagar\\AppData\\Local\\Temp\\tess_fq8er084_input.PNG', 'C:\\Users\\sagar\\AppData\\Local\\Temp\\tess_fq8er084', '-l', 'eng+hin', 'txt']
+2026-11-17 16:27:58,075 WARNING py.warnings: C:\Users\sagar\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\utils\_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+
+2026-11-17 16:27:58,084 INFO    gliner.model: Loading the following GLiNER type: <class 'gliner.model.UniEncoderSpanGLiNER'>...
+2026-11-17 16:27:59,851 WARNING transformers.tokenization_utils_tokenizers: The tokenizer you are loading from 'microsoft/mdeberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-11-17 16:28:45,132 INFO    c2.run: [1/1] Generated image 1 (1).png -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PERSON_NAME, POSTAL_ADDRESS] (94.3s)
+2026-11-17 16:28:45,144 DEBUG   c2.run:     excluded by policy: [{'subtype': 'EMAIL_ADDRESS', 'zone': 'HEADER', 'reason': 'EMAIL_HEADER', 'count': 3}, {'subtype': 'EMAIL_ADDRESS', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}, {'subtype': 'MOBILE_IN', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}]
+2026-11-17 16:28:45,841 INFO    c2.run: ----------------------------------------------------------------
+2026-11-17 16:28:45,841 INFO    c2.run: RESULT:    PII_DETECTED
+2026-11-17 16:28:45,841 INFO    c2.run: Files:     1 scanned | 1 PII_DETECTED | 0 NO_PII_DETECTED | 0 INCONCLUSIVE | 0 SCAN_FAILED
+2026-11-17 16:28:45,842 INFO    c2.run: PII types: EMAIL_ADDRESS x1, MOBILE_IN x1, PERSON_NAME x1, POSTAL_ADDRESS x1
+2026-11-17 16:28:45,842 INFO    c2.run: Duration:  95.1s
+2026-11-17 16:28:45,842 INFO    c2.run: Report:    C:\Users\sagar\OneDrive\Desktop\Test\output_reports\acme-bank_CUST001\RUN-20261117-162653\summary.json
+2026-11-17 16:28:45,843 INFO    c2.run: Log:       C:\Users\sagar\OneDrive\Desktop\Test\logs\acme-bank_CUST001\RUN-20261117-162653.log
+2026-11-17 16:28:45,843 INFO    c2.run: ================================================================

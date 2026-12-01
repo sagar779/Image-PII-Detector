@@ -1,0 +1,105 @@
+ruleset_version: "c2-rules-2026.10"
+
+rules:
+  - rule_id: PII.EMAIL.001
+    category: CONTACT_DETAILS
+    subtype: EMAIL_ADDRESS
+    signals: [regex]
+    regex_pattern: '[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+'
+    confidence: 0.90
+    threshold: 0.70
+    exclusions: ["example.invalid", "sample.invalid"]
+    evidence: { store_value: false }
+
+  - rule_id: PII.PHONE.IN.001
+    category: CONTACT_DETAILS
+    subtype: MOBILE_IN
+    signals: [regex, validator]
+    regex_pattern: '(?:(?:\+?91[\-\s]?)?[6-9]\d{4}[\-\s]?\d{5}|\b\d{5}[\s\-]\d{5}\b)'
+    validator: mobile_in
+    confidence: 0.85
+    threshold: 0.70
+    exclusions: ["00000 00000", "99999 99999", "12345 67890"]
+    allow_synthetic_patterns: true
+    evidence: { store_value: false }
+
+  - rule_id: PII.GOV.PAN.001
+    category: GOVERNMENT_OFFICIAL_IDENTIFIERS
+    subtype: PAN
+    signals: [regex, validator]
+    regex_pattern: '\b[A-Z]{5}[0-9]{4}[A-Z]\b'
+    validator: pan
+    confidence: 0.95
+    threshold: 0.70
+    allow_synthetic_patterns: true
+    evidence: { store_value: false }
+
+  - rule_id: PII.GOV.AADHAAR.001
+    category: GOVERNMENT_OFFICIAL_IDENTIFIERS
+    subtype: AADHAAR
+    signals: [regex, validator]
+    regex_pattern: '\b[2-9]\d{3}[\s\-]?\d{4}[\s\-]?\d{4}\b'
+    validator: verhoeff
+    confidence: 0.95
+    threshold: 0.70
+    evidence: { store_value: false }
+
+  - rule_id: PII.FIN.GSTIN.001
+    category: FINANCIAL_PAYMENT_DETAILS
+    subtype: GSTIN
+    signals: [regex, validator]
+    regex_pattern: '\b\d{2}[A-Z]{5}\d{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}\b'
+    validator: gstin
+    confidence: 0.95
+    threshold: 0.70
+    evidence: { store_value: false }
+
+  - rule_id: PII.FIN.IFSC.001
+    category: FINANCIAL_PAYMENT_DETAILS
+    subtype: IFSC
+    signals: [regex, validator]
+    regex_pattern: '\b[A-Z]{4}0[A-Z0-9]{6}\b'
+    validator: ifsc
+    confidence: 0.90
+    threshold: 0.70
+    evidence: { store_value: false }
+
+  - rule_id: PII.FIN.UPI.001
+    category: FINANCIAL_PAYMENT_DETAILS
+    subtype: UPI_ID
+    signals: [regex, validator]
+    regex_pattern: '\b[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}\b'
+    validator: upi
+    confidence: 0.85
+    threshold: 0.70
+    evidence: { store_value: false }
+
+  - rule_id: PII.FIN.CARD.001
+    category: FINANCIAL_PAYMENT_DETAILS
+    subtype: PAYMENT_CARD
+    signals: [regex, validator]
+    regex_pattern: '\b(?:\d{4}[\s\-]?){3}\d{4}\b'
+    validator: luhn
+    confidence: 0.90
+    threshold: 0.70
+    evidence: { store_value: false }
+
+  - rule_id: PII.NAME.IN.001
+    category: IDENTITY_PERSONAL_DETAILS
+    subtype: PERSON_NAME
+    signals: [context, regex]
+    regex_pattern: '\b[A-Z][a-z]{2,15}\s[A-Z][a-z]{2,15}\b'
+    context_words: ["name", "contact", "person", "staff", "employee", "customer"]
+    confidence: 0.80
+    threshold: 0.70
+    evidence: { store_value: false }
+
+  - rule_id: PII.ADDRESS.IN.001
+    category: CONTACT_DETAILS
+    subtype: POSTAL_ADDRESS
+    signals: [context, regex]
+    regex_pattern: '\b\d{1,4}[A-Za-z\s,.-]+(?:Road|Street|Lane|Avenue|Nagar|Colony|District|Town|City|Sector|Village)[A-Za-z0-9\s,.-]+(?:\d{6}|\bZZ\s\d{5}\b)?'
+    context_words: ["address", "lane", "road", "street", "city", "residence"]
+    confidence: 0.80
+    threshold: 0.70
+    evidence: { store_value: false }

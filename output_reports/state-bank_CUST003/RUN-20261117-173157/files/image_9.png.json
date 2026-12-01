@@ -1,0 +1,15 @@
+{
+  "file": "image_9.png",
+  "status": "NO_PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 87428,
+    "dimensions": "364x235",
+    "text_extraction": null
+  },
+  "pii_found": [],
+  "excluded_by_policy": [],
+  "errors": []
+}

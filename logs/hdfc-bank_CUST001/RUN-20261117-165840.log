@@ -1,0 +1,23 @@
+2026-11-17 16:58:53,565 INFO    c2.run: ================================================================
+2026-11-17 16:58:53,565 INFO    c2.run:   Privacy Data Mapper (C2) - Image / Document PII Scan
+2026-11-17 16:58:53,566 INFO    c2.run: ================================================================
+2026-11-17 16:58:53,566 INFO    c2.run: Customer:  HDFC Bank (CUST001)
+2026-11-17 16:58:53,566 INFO    c2.run: Run ID:    RUN-20261117-165840
+2026-11-17 16:58:53,567 INFO    c2.run: Target:    Generated image 1 (2).png
+2026-11-17 16:58:53,567 INFO    c2.run: ----------------------------------------------------------------
+2026-11-17 16:58:53,573 INFO    c2.run: Discovered 1 file(s)
+2026-11-17 16:59:29,034 WARNING py.warnings: C:\Users\sagar\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\utils\_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+
+2026-11-17 16:59:29,073 INFO    gliner.model: Loading the following GLiNER type: <class 'gliner.model.UniEncoderSpanGLiNER'>...
+2026-11-17 16:59:32,396 WARNING transformers.tokenization_utils_tokenizers: The tokenizer you are loading from 'microsoft/mdeberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-11-17 17:00:13,247 INFO    c2.run: [1/1] Generated image 1 (2).png -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PAN, PERSON_NAME] (79.7s)
+2026-11-17 17:00:13,265 DEBUG   c2.run:     excluded by policy: [{'subtype': 'EMAIL_ADDRESS', 'zone': 'HEADER', 'reason': 'EMAIL_HEADER', 'count': 3}, {'subtype': 'EMAIL_ADDRESS', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}, {'subtype': 'MOBILE_IN', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}]
+2026-11-17 17:00:14,824 INFO    c2.run: ----------------------------------------------------------------
+2026-11-17 17:00:14,825 INFO    c2.run: RESULT:    PII_DETECTED
+2026-11-17 17:00:14,825 INFO    c2.run: Files:     1 scanned | 1 PII_DETECTED | 0 NO_PII_DETECTED | 0 INCONCLUSIVE | 0 SCAN_FAILED
+2026-11-17 17:00:14,826 INFO    c2.run: PII types: EMAIL_ADDRESS x1, MOBILE_IN x1, PAN x1, PERSON_NAME x1
+2026-11-17 17:00:14,826 INFO    c2.run: Duration:  81.3s
+2026-11-17 17:00:14,827 INFO    c2.run: Report:    C:\Users\sagar\OneDrive\Desktop\Test\output_reports\hdfc-bank_CUST001\RUN-20261117-165840\summary.json
+2026-11-17 17:00:14,828 INFO    c2.run: Log:       C:\Users\sagar\OneDrive\Desktop\Test\logs\hdfc-bank_CUST001\RUN-20261117-165840.log
+2026-11-17 17:00:14,828 INFO    c2.run: ================================================================

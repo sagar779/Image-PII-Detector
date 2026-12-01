@@ -1,0 +1,107 @@
+component:
+  id: C2
+  name: "Privacy Data Mapper"
+  version: "1.0.0"
+  schema_version: "c2.pdm/1.0"
+
+logging:
+  level: INFO
+
+limits:
+  max_resources_per_target: 200000
+  max_objects_per_container: 100000
+  max_enumeration_depth: 20
+  max_inline_content_mb: 10
+  max_document_mb: 50
+  max_document_pages: 200
+  allowed_extensions:
+    - png
+    - jpg
+    - jpeg
+    - tiff
+    - bmp
+    - webp
+    - docx
+    - doc
+    - xlsx
+    - xls
+    - pptx
+    - pdf
+    - csv
+    - tsv
+    - txt
+    - wav
+    - mp3
+    - m4a
+    - flac
+    - ogg
+    - mp4
+
+ocr:
+  allowed: true
+  tesseract_cmd: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  languages: ["eng", "hin"]
+  max_image_mb: 10
+  max_pixels: 25000000
+  timeout_s: 90
+
+# Local vision-model fallback (Ollama). Used only when Tesseract finds < min_ocr_chars
+# alphanumerics. It transcribes text only; PII decisions stay with regex + checksums.
+# Measured on i5-8250U / 8 GB with the instruct build: ~2-7.5 min per image on CPU.
+# Set enabled: false to skip it on slow machines or large batch runs.
+vlm:
+  enabled: true                          # fallback for empty or low-confidence Tesseract reads (~3 min/image on CPU)
+  ollama_url: "http://127.0.0.1:11434"   # must be localhost; non-local URLs are refused
+  model: "qwen3-vl:2b-instruct"          # non-thinking build; the plain 2b thinks until the token cap and returns nothing
+  min_ocr_chars: 10
+  max_side_px: 1024                      # downscale before sending: faster, less RAM
+  num_ctx: 4096
+  num_predict: 768                       # max output tokens; a full Aadhaar front+back needs ~600
+  timeout_s: 900
+  keep_alive: "5m"
+
+audio:
+  allowed: true
+  ffmpeg_cmd: "C:\\Users\\sagar\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin\\ffmpeg.exe"
+  model_name: "tiny"
+  max_duration_seconds: 1800
+  timeout_s: 120
+
+video:
+  allowed: true
+  ffmpeg_cmd: "C:\\Users\\sagar\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.1-essentials_build\\bin\\ffmpeg.exe"
+  sample_fps: 1.0
+  max_sampled_frames: 120
+  timeout_s: 180
+
+# Email screenshots: contact details in the mail's own header (From/To/Cc), signature and
+# confidentiality notice are not reported. Only these subtypes are dropped, and only in these
+# zones; names, addresses, IDs etc. are still detected. Non-email images are never zoned.
+email_exclusions:
+  enabled: true
+  zones: [HEADER, SIGNATURE, DISCLAIMER]
+  subtypes: [EMAIL_ADDRESS, MOBILE_IN]
+
+# GLiNER person-name detection for images (finds unlabelled names, e.g. in signatures).
+# Pre-download the model once (SETUP.md); scans load it offline. If missing, regex-only.
+ner:
+  enabled: true
+  model: "urchade/gliner_multi_pii-v1"
+  labels: ["person"]
+  # Calibrated on poc/image_pii samples: real names scored >= 0.84, false hits
+  # ("All Staff", "Office Admin") <= 0.74. Re-tune on real data.
+  threshold: 0.80
+
+detection:
+  default_threshold: 0.70
+  candidate_floor: 0.40
+  ruleset_version: "c2-rules-2026.10"
+
+concurrency:
+  max_workers: 4
+  queue_capacity: 1000
+
+checkpoint:
+  interval_s: 60
+  every_units: 50
+  max_data_kb: 256

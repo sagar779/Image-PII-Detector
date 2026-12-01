@@ -1,0 +1,19 @@
+ruleset_version: "c2-rules-2026.10"
+
+# Note: The test corpus README states:
+# "The email domain example.invalid is intentionally reserved for invalid/test use.
+# Identifier strings are synthetic pattern fixtures, not asserted to be valid government identifiers."
+# While production exclusions filter example.invalid, the test corpus explicitly tests detection of these synthetic fixtures.
+# We configure exclusions with a flag allow_test_corpus_fixtures.
+
+exclusions:
+  domains:
+    - "example.invalid"
+    - "sample.invalid"
+  phone_patterns:
+    - "00000 00000"
+    - "12345 67890"
+    - "99999 99999"
+  pan_patterns:
+    - "AAAAA0000A"
+    - "ZZZZZ1234Z"

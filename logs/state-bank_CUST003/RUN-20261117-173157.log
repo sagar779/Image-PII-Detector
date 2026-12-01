@@ -1,0 +1,45 @@
+2026-11-17 17:32:03,616 INFO    c2.run: ================================================================
+2026-11-17 17:32:03,617 INFO    c2.run:   Privacy Data Mapper (C2) - Image / Document PII Scan
+2026-11-17 17:32:03,617 INFO    c2.run: ================================================================
+2026-11-17 17:32:03,618 INFO    c2.run: Customer:  State Bank (CUST003)
+2026-11-17 17:32:03,618 INFO    c2.run: Run ID:    RUN-20261117-173157
+2026-11-17 17:32:03,618 INFO    c2.run: Target:    Test_Data
+2026-11-17 17:32:03,618 INFO    c2.run: ----------------------------------------------------------------
+2026-11-17 17:32:03,625 INFO    c2.run: Discovered 18 file(s)
+2026-11-17 17:32:18,927 WARNING py.warnings: C:\Users\sagar\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\utils\_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+
+2026-11-17 17:32:18,930 INFO    gliner.model: Loading the following GLiNER type: <class 'gliner.model.UniEncoderSpanGLiNER'>...
+2026-11-17 17:32:21,087 WARNING transformers.tokenization_utils_tokenizers: The tokenizer you are loading from 'microsoft/mdeberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-11-17 17:32:51,685 INFO    c2.run: [1/18] 01_personal_bank_statement.pdf -> PII_DETECTED [EMAIL_ADDRESS, IFSC, MOBILE_IN, PERSON_NAME] (48.1s)
+2026-11-17 17:32:53,473 INFO    c2.run: [2/18] 02_employee_onboarding_record.pdf -> PII_DETECTED [EMAIL_ADDRESS, IFSC, MOBILE_IN, PAN, PERSON_NAME] (1.8s)
+2026-11-17 17:33:03,783 INFO    c2.run: [3/18] 03_patient_intake_summary.pdf -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PERSON_NAME, POSTAL_ADDRESS] (10.3s)
+2026-11-17 17:33:05,095 INFO    c2.run: [4/18] 04_mobile_service_invoice.pdf -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PERSON_NAME] (1.3s)
+2026-11-17 17:33:06,563 INFO    c2.run: [5/18] 05_rental_application_summary.pdf -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PERSON_NAME] (1.5s)
+2026-11-17 17:40:05,381 INFO    c2.run: [6/18] Addhar card.png -> PII_DETECTED [AADHAAR, EMAIL_ADDRESS, PAYMENT_CARD] (418.8s)
+2026-11-17 17:40:14,062 INFO    c2.run: [7/18] Generated image 1 (1).png -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PERSON_NAME, POSTAL_ADDRESS] (8.7s)
+2026-11-17 17:40:14,062 DEBUG   c2.run:     excluded by policy: [{'subtype': 'EMAIL_ADDRESS', 'zone': 'HEADER', 'reason': 'EMAIL_HEADER', 'count': 3}, {'subtype': 'EMAIL_ADDRESS', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}, {'subtype': 'MOBILE_IN', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}]
+2026-11-17 17:40:24,470 INFO    c2.run: [8/18] Generated image 1 (2).png -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PAN, PERSON_NAME] (10.4s)
+2026-11-17 17:40:24,470 DEBUG   c2.run:     excluded by policy: [{'subtype': 'EMAIL_ADDRESS', 'zone': 'HEADER', 'reason': 'EMAIL_HEADER', 'count': 3}, {'subtype': 'EMAIL_ADDRESS', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}, {'subtype': 'MOBILE_IN', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}]
+2026-11-17 17:40:36,072 INFO    c2.run: [9/18] Generated image 2.png -> PII_DETECTED [EMAIL_ADDRESS, MOBILE_IN, PAN, PERSON_NAME] (11.6s)
+2026-11-17 17:40:36,072 DEBUG   c2.run:     excluded by policy: [{'subtype': 'EMAIL_ADDRESS', 'zone': 'HEADER', 'reason': 'EMAIL_HEADER', 'count': 1}, {'subtype': 'EMAIL_ADDRESS', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}, {'subtype': 'MOBILE_IN', 'zone': 'SIGNATURE', 'reason': 'EMAIL_SIGNATURE', 'count': 1}]
+2026-11-17 17:43:49,665 INFO    c2.run: [10/18] addhar card 2.png -> PII_DETECTED [AADHAAR] (193.6s)
+2026-11-17 17:48:43,032 WARNING py.warnings: C:\Users\sagar\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\gliner\data_processing\processor.py:427: UserWarning: Sentence of length 387 has been truncated to 384
+  batch = [self.preprocess_example(b["tokenized_text"], b[key], class_to_ids) for b in batch_list]
+
+2026-11-17 17:48:54,516 INFO    c2.run: [11/18] bank pass book 2.png -> PII_DETECTED [EMAIL_ADDRESS, IFSC, MOBILE_IN, PERSON_NAME] (304.8s)
+2026-11-17 17:55:35,198 INFO    c2.run: [12/18] bank pass book.png -> PII_DETECTED [IFSC, MOBILE_IN, PERSON_NAME] (400.7s)
+2026-11-17 18:02:22,161 INFO    c2.run: [13/18] bank statement.png -> PII_DETECTED [IFSC, MOBILE_IN, PERSON_NAME] (407.0s)
+2026-11-17 18:02:28,425 INFO    c2.run: [14/18] driving licence.png -> PII_DETECTED [PERSON_NAME] (6.3s)
+2026-11-17 18:06:21,633 INFO    c2.run: [15/18] image_9.png -> NO_PII_DETECTED (233.2s)
+2026-11-17 18:11:55,528 INFO    c2.run: [16/18] pan card.png -> PII_DETECTED [EMAIL_ADDRESS, PAN, PERSON_NAME] (333.9s)
+2026-11-17 18:16:56,429 INFO    c2.run: [17/18] passport.png -> NO_PII_DETECTED (300.9s)
+2026-11-17 18:21:55,097 INFO    c2.run: [18/18] voter id card.png -> PII_DETECTED [PERSON_NAME] (298.6s)
+2026-11-17 18:22:02,276 INFO    c2.run: ----------------------------------------------------------------
+2026-11-17 18:22:02,279 INFO    c2.run: RESULT:    PII_DETECTED
+2026-11-17 18:22:02,284 INFO    c2.run: Files:     18 scanned | 16 PII_DETECTED | 2 NO_PII_DETECTED | 0 INCONCLUSIVE | 0 SCAN_FAILED
+2026-11-17 18:22:02,290 INFO    c2.run: PII types: AADHAAR x30, EMAIL_ADDRESS x16, IFSC x5, MOBILE_IN x18, PAN x4, PAYMENT_CARD x7, PERSON_NAME x26, POSTAL_ADDRESS x2
+2026-11-17 18:22:02,293 INFO    c2.run: Duration:  2998.7s
+2026-11-17 18:22:02,389 INFO    c2.run: Report:    C:\Users\sagar\OneDrive\Desktop\Test\output_reports\state-bank_CUST003\RUN-20261117-173157\summary.json
+2026-11-17 18:22:02,392 INFO    c2.run: Log:       C:\Users\sagar\OneDrive\Desktop\Test\logs\state-bank_CUST003\RUN-20261117-173157.log
+2026-11-17 18:22:02,393 INFO    c2.run: ================================================================

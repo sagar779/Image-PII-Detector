@@ -1,0 +1,9 @@
+approved_targets:
+  - id: test-corpus-fixtures
+    type: path
+    path: "tests/fixtures/corpus"
+    description: "Customer-approved repository-relative folder for multi-modal PII discovery test"
+  - id: test-corpus-legacy
+    type: path
+    path: "C:\\Users\\sagar\\Downloads\\C2_PII_Test_Corpus\\C2_PII_Test_Corpus"
+    description: "Legacy customer-approved downloads folder"

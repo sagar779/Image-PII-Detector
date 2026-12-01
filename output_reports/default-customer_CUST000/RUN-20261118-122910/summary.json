@@ -1,0 +1,28 @@
+{
+  "run_id": "RUN-20261118-122910",
+  "customer": {
+    "name": "Default Customer",
+    "id": "CUST000"
+  },
+  "scan_target": "Document -1.docx",
+  "started_at": "2026-11-18T12:29:19+05:30",
+  "completed_at": "2026-11-18T12:29:19+05:30",
+  "status": "NO_PII_DETECTED",
+  "totals": {
+    "files_scanned": 1,
+    "pii_detected": 0,
+    "no_pii_detected": 1,
+    "inconclusive": 0,
+    "scan_failed": 0,
+    "not_supported": 0
+  },
+  "pii_by_type": {},
+  "files": [
+    {
+      "file": "Document -1.docx",
+      "status": "NO_PII_DETECTED",
+      "pii_types": [],
+      "report": "files/Document -1.docx.json"
+    }
+  ]
+}

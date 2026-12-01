@@ -1,0 +1,23 @@
+2026-11-19 12:36:51,313 INFO    c2.run: ================================================================
+2026-11-19 12:36:51,313 INFO    c2.run:   Privacy Data Mapper (C2) - Image / Document PII Scan
+2026-11-19 12:36:51,314 INFO    c2.run: ================================================================
+2026-11-19 12:36:51,314 INFO    c2.run: Customer:  state-bank (CUST003)
+2026-11-19 12:36:51,314 INFO    c2.run: Run ID:    RUN-20261119-123640
+2026-11-19 12:36:51,314 INFO    c2.run: Target:    pp_card
+2026-11-19 12:36:51,314 INFO    c2.run: ----------------------------------------------------------------
+2026-11-19 12:36:51,322 INFO    c2.run: Discovered 2 file(s)
+2026-11-19 12:40:13,444 WARNING py.warnings: C:\Users\sagar\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\utils\_validators.py:189: UserWarning: The `resume_download` argument is deprecated and ignored in `snapshot_download`. Downloads always resume whenever possible.
+  warnings.warn(
+
+2026-11-19 12:40:13,459 INFO    gliner.model: Loading the following GLiNER type: <class 'gliner.model.UniEncoderSpanGLiNER'>...
+2026-11-19 12:40:16,073 WARNING transformers.tokenization_utils_tokenizers: The tokenizer you are loading from 'microsoft/mdeberta-v3-base' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+2026-11-19 12:40:43,684 INFO    c2.run: [1/2] image_9.png -> PII_DETECTED [PAYMENT_CARD, PERSON_NAME] (232.4s)
+2026-11-19 12:41:08,909 INFO    c2.run: [2/2] passport.png -> PII_DETECTED [PASSPORT] (25.2s)
+2026-11-19 12:41:10,924 INFO    c2.run: ----------------------------------------------------------------
+2026-11-19 12:41:10,925 INFO    c2.run: RESULT:    PII_DETECTED
+2026-11-19 12:41:10,925 INFO    c2.run: Files:     2 scanned | 2 PII_DETECTED | 0 NO_PII_DETECTED | 0 INCONCLUSIVE | 0 SCAN_FAILED
+2026-11-19 12:41:10,925 INFO    c2.run: PII types: PASSPORT x1, PAYMENT_CARD x35, PERSON_NAME x1
+2026-11-19 12:41:10,925 INFO    c2.run: Duration:  259.6s
+2026-11-19 12:41:10,926 INFO    c2.run: Report:    C:\Users\sagar\OneDrive\Desktop\Test\output_reports\state-bank_CUST003\RUN-20261119-123640\summary.json
+2026-11-19 12:41:10,927 INFO    c2.run: Log:       C:\Users\sagar\OneDrive\Desktop\Test\logs\state-bank_CUST003\RUN-20261119-123640.log
+2026-11-19 12:41:10,927 INFO    c2.run: ================================================================

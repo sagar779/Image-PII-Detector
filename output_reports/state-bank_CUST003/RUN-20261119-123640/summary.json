@@ -1,0 +1,43 @@
+{
+  "run_id": "RUN-20261119-123640",
+  "customer": {
+    "name": "state-bank",
+    "id": "CUST003"
+  },
+  "scan_target": "pp_card",
+  "started_at": "2026-11-19T12:36:51+05:30",
+  "completed_at": "2026-11-19T12:41:08+05:30",
+  "status": "PII_DETECTED",
+  "totals": {
+    "files_scanned": 2,
+    "pii_detected": 2,
+    "no_pii_detected": 0,
+    "inconclusive": 0,
+    "scan_failed": 0,
+    "not_supported": 0
+  },
+  "pii_by_type": {
+    "PASSPORT": 1,
+    "PAYMENT_CARD": 35,
+    "PERSON_NAME": 1
+  },
+  "files": [
+    {
+      "file": "image_9.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "PAYMENT_CARD",
+        "PERSON_NAME"
+      ],
+      "report": "files/image_9.png.json"
+    },
+    {
+      "file": "passport.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "PASSPORT"
+      ],
+      "report": "files/passport.png.json"
+    }
+  ]
+}

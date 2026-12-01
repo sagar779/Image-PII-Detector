@@ -1,0 +1,21 @@
+relative_path,processing_method,expected_categories,expected_location,case_type,notes
+images/image_pii_test.png,image/OCR,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Image locator / coordinates,positive,High-contrast synthetic content. Pattern acceptance depends on configured rules.
+images/image_pii_test.jpg,image/OCR,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Image locator / coordinates,positive,JPEG routing duplicate of the PNG fixture.
+images/image_low_quality_edge.png,image/OCR,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Image locator,edge,OCR may be less reliable due to rotation/blur.
+images/image_clean_negative.png,image/OCR,None intended,Image locator,negative,Should not produce strong PII findings.
+documents/staff_record_pii_test.docx,document parser,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Paragraphs and table rows,positive,Check paragraphs and tables.
+documents/synthetic_staff_workbook.xlsx,document parser,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),StaffDirectory sheet and relevant cells,positive,Check clean-data sheet for false positives.
+documents/presentation_pii_test.pptx,document parser,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Slide 2 text boxes,positive,Slide 3 is a negative/clean case.
+documents/selectable_text_pii_test.pdf,PDF text extraction,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Page 1,positive,Page 2 is intended as a clean page.
+documents/scanned_image_only_pii_test.pdf,PDF OCR,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Scanned page 1,positive,Requires OCR; plain PDF text extraction alone will not work.
+documents/contacts_pii_test.csv,structured text parser,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Row 2 columns,positive,CSV/table extraction fixture.
+documents/notes_pii_test.txt,text parser,CONTACT_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Text segments,positive,Plain-text fixture.
+audio/spoken_pii_test.wav,audio transcription,CONTACT_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Transcript timestamp segment,positive,Requires local speech-to-text; exact transcription may vary.
+audio/spoken_pii_test.mp3,audio transcription,CONTACT_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Transcript timestamp segment,positive,MP3 encoding of spoken fixture.
+audio/silence_negative.wav,audio transcription,None intended,Audio duration / no-speech status,negative,Should not be called fully inspected if transcription yields no usable content.
+video/video_visual_and_speech_pii_test.mp4,video frame OCR + audio transcription,CONTACT_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Frame timestamps and transcript timestamps,positive,Visual and audio branches contain distinct synthetic test markers.
+negative_and_edge_cases/clean_negative.docx,document parser,None intended,Document text,negative,Should not produce strong PII findings.
+negative_and_edge_cases/corrupt_document.docx,document parser,No content findings expected; parser failure expected,File-level coverage/failure record,failure,Not a valid DOCX package.
+negative_and_edge_cases/unsupported_binary.bin,dispatcher,No content findings expected; unsupported coverage expected,File-level coverage record,unsupported,Unsupported binary fixture.
+documents/legacy_staff_record_pii_test.doc,legacy Word parser,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Document paragraphs and tables,positive,Legacy DOC coverage test; support depends on bundled parser.
+documents/legacy_staff_workbook_pii_test.xls,legacy Excel parser,CONTACT_DETAILS; IDENTITY_PERSONAL_DETAILS; GOVERNMENT_OFFICIAL_IDENTIFIERS (pattern only),Workbook sheets/cells,positive,Legacy XLS coverage test; support depends on bundled parser.

@@ -1,0 +1,46 @@
+{
+  "file": "Addhar card.png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 833059,
+    "dimensions": "768x1024",
+    "text_extraction": "VLM_OCR"
+  },
+  "pii_found": [
+    {
+      "type": "AADHAAR",
+      "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+      "count": 29,
+      "confidence": 0.99,
+      "detected_by": [
+        "REGEX",
+        "VALIDATOR",
+        "CONTEXT"
+      ]
+    },
+    {
+      "type": "EMAIL_ADDRESS",
+      "category": "CONTACT_DETAILS",
+      "count": 1,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX"
+      ]
+    },
+    {
+      "type": "PAYMENT_CARD",
+      "category": "FINANCIAL_PAYMENT_DETAILS",
+      "count": 7,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX",
+        "VALIDATOR"
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

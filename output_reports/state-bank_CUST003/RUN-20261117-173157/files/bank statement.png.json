@@ -1,0 +1,44 @@
+{
+  "file": "bank statement.png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 161073,
+    "dimensions": "452x640",
+    "text_extraction": "VLM_OCR"
+  },
+  "pii_found": [
+    {
+      "type": "IFSC",
+      "category": "FINANCIAL_PAYMENT_DETAILS",
+      "count": 1,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX",
+        "VALIDATOR"
+      ]
+    },
+    {
+      "type": "MOBILE_IN",
+      "category": "CONTACT_DETAILS",
+      "count": 1,
+      "confidence": 0.85,
+      "detected_by": [
+        "REGEX"
+      ]
+    },
+    {
+      "type": "PERSON_NAME",
+      "category": "IDENTITY_PERSONAL_DETAILS",
+      "count": 1,
+      "confidence": 0.9,
+      "detected_by": [
+        "NER"
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

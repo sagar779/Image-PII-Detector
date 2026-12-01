@@ -1,0 +1,12 @@
+{
+  "corpus_name": "C2 PII Test Corpus",
+  "synthetic_data_only": true,
+  "expected_results_file": "expected_results.csv",
+  "methods": [
+    "image_ocr",
+    "document_text_extraction",
+    "audio_transcription",
+    "video_frame_ocr_and_audio_transcription"
+  ],
+  "privacy_note": "Do not persist raw extracted text, transcripts or PII values in prohibited locations."
+}

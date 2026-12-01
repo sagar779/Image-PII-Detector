@@ -1,0 +1,479 @@
+{
+  "dataset_name": "Radon C2 Image-Only PII Demonstration Dataset",
+  "version": "1.0.0",
+  "created_date": "2026-11-13",
+  "target_component": "C2 (Privacy Data Mapper)",
+  "modality": "STATIC_IMAGE_ONLY",
+  "data_classification": "SYNTHETIC_TEST_ONLY_ZERO_LIVE_PII",
+  "sample_count": 20,
+  "format_distribution": {
+    "PNG": 13,
+    "JPEG": 4,
+    "WEBP": 1,
+    "TIFF": 1,
+    "BMP": 1
+  },
+  "samples": [
+    {
+      "test_id": "IMG-001",
+      "filename": "IMG-001_aadhaar_card.png",
+      "format": "PNG",
+      "dimensions": "900x500",
+      "scenario": "Clear image containing an Aadhaar-like identifier with valid Verhoeff checksum",
+      "expected_pii_categories": [
+        "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+        "IDENTITY_PERSONAL_DETAILS"
+      ],
+      "expected_subtypes": [
+        "AADHAAR",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-002",
+      "filename": "IMG-002_pan_form.jpg",
+      "format": "JPEG",
+      "dimensions": "900x500",
+      "scenario": "Image containing a PAN-like identifier (ABCDE1234F) on a tax declaration form",
+      "expected_pii_categories": [
+        "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+        "IDENTITY_PERSONAL_DETAILS"
+      ],
+      "expected_subtypes": [
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-003",
+      "filename": "IMG-003_mobile_contact.webp",
+      "format": "WEBP",
+      "dimensions": "850x480",
+      "scenario": "Image containing an Indian mobile number, email address, and person name",
+      "expected_pii_categories": [
+        "CONTACT_DETAILS",
+        "IDENTITY_PERSONAL_DETAILS"
+      ],
+      "expected_subtypes": [
+        "MOBILE_IN",
+        "EMAIL_ADDRESS",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-004",
+      "filename": "IMG-004_multiple_pii.png",
+      "format": "PNG",
+      "dimensions": "1500x950",
+      "scenario": "Comprehensive multi-field PII fixture (Name, Email, Mobile, PAN, Postal Address)",
+      "expected_pii_categories": [
+        "CONTACT_DETAILS",
+        "IDENTITY_PERSONAL_DETAILS",
+        "GOVERNMENT_OFFICIAL_IDENTIFIERS"
+      ],
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PAN",
+        "POSTAL_ADDRESS",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-005",
+      "filename": "IMG-005_id_card_layout.tiff",
+      "format": "TIFF",
+      "dimensions": "1000x600",
+      "scenario": "Staff identity badge with structured form layout, photo placeholder, and multiple PII fields",
+      "expected_pii_categories": [
+        "IDENTITY_PERSONAL_DETAILS",
+        "CONTACT_DETAILS",
+        "GOVERNMENT_OFFICIAL_IDENTIFIERS"
+      ],
+      "expected_subtypes": [
+        "PERSON_NAME",
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PAN"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-006",
+      "filename": "IMG-006_low_contrast_edge.bmp",
+      "format": "BMP",
+      "dimensions": "900x500",
+      "scenario": "Low-contrast edge case (dark gray text on medium gray background) evaluating OCR sensitivity",
+      "expected_pii_categories": [
+        "CONTACT_DETAILS",
+        "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+        "IDENTITY_PERSONAL_DETAILS"
+      ],
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-007",
+      "filename": "IMG-007_rotated_exif.jpg",
+      "format": "JPEG",
+      "dimensions": "500x900",
+      "scenario": "Rotated image with EXIF orientation tag 6 evaluating Pillow exif_transpose normalization",
+      "expected_pii_categories": [
+        "CONTACT_DETAILS",
+        "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+        "IDENTITY_PERSONAL_DETAILS"
+      ],
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-008",
+      "filename": "IMG-008_clean_negative.png",
+      "format": "PNG",
+      "dimensions": "1200x700",
+      "scenario": "Image containing ordinary non-sensitive technical text (Equipment inspection notice)",
+      "expected_pii_categories": [],
+      "expected_subtypes": [],
+      "expected_behavior": "NEGATIVE_CLEAN (0 Findings)",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-009",
+      "filename": "IMG-009_invalid_checksums.png",
+      "format": "PNG",
+      "dimensions": "900x520",
+      "scenario": "Candidate numbers failing checksum validators (invalid Verhoeff, invalid PAN structure, invalid Luhn)",
+      "expected_pii_categories": [],
+      "expected_subtypes": [],
+      "expected_behavior": "NEGATIVE_VALIDATOR_REJECTION (0 Findings)",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-010",
+      "filename": "IMG-010_corrupt_file.png",
+      "format": "PNG",
+      "dimensions": "N/A",
+      "scenario": "Corrupted/malformed image file evaluating graceful exception handling and failure recording",
+      "expected_pii_categories": [],
+      "expected_subtypes": [],
+      "expected_behavior": "SAFE_FAILURE_HANDLING (CORRUPT_UNREADABLE)",
+      "ground_truth_status": "VERIFIED_SYNTHETIC"
+    },
+    {
+      "test_id": "IMG-011",
+      "filename": "IMG-011_email_body_vs_signature.png",
+      "format": "PNG",
+      "scenario": "Outlook email: phone in BODY must be detected; header emails and signature phone/email excluded",
+      "expected_subtypes": [
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 3
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "count": 1
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x900"
+    },
+    {
+      "test_id": "IMG-012",
+      "filename": "IMG-012_email_header_only.png",
+      "format": "PNG",
+      "scenario": "Gmail email: header addresses excluded; sender/recipient names still reported",
+      "expected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 3
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x700"
+    },
+    {
+      "test_id": "IMG-013",
+      "filename": "IMG-013_email_disclaimer_contacts.jpg",
+      "format": "JPEG",
+      "scenario": "Confidentiality notice (small font) containing an email and a mobile; both excluded",
+      "expected_subtypes": [],
+      "expected_behavior": "NEGATIVE_AFTER_EXCLUSION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "DISCLAIMER",
+          "count": 1
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "DISCLAIMER",
+          "count": 1
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x850"
+    },
+    {
+      "test_id": "IMG-014",
+      "filename": "IMG-014_signature_name_address.png",
+      "format": "PNG",
+      "scenario": "Signature with name, title, office address, phone, email: name + address still detected; phone/email excluded",
+      "expected_subtypes": [
+        "PERSON_NAME",
+        "POSTAL_ADDRESS"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "count": 1
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x850"
+    },
+    {
+      "test_id": "IMG-015",
+      "filename": "IMG-015_signature_with_pan.png",
+      "format": "PNG",
+      "scenario": "PAN placed inside a signature block: PAN must still be detected; phone/email excluded",
+      "expected_subtypes": [
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "count": 1
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x820"
+    },
+    {
+      "test_id": "IMG-016",
+      "filename": "IMG-016_thanks_mid_body_trap.png",
+      "format": "PNG",
+      "scenario": "'Thanks' appears mid-body before customer contacts; body phone + email must be detected (must not be mistaken for a signature)",
+      "expected_subtypes": [
+        "MOBILE_IN",
+        "EMAIL_ADDRESS",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 2
+        }
+      ],
+      "expected_not_detected": [],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x800"
+    },
+    {
+      "test_id": "IMG-017",
+      "filename": "IMG-017_thread_nested_signatures.png",
+      "format": "PNG",
+      "scenario": "3-message thread: every header and nested signature phone/email excluded; customer phone in a quoted BODY must still be detected",
+      "expected_subtypes": [
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 5
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "count": 3
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "count": 3
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x920"
+    },
+    {
+      "test_id": "IMG-018",
+      "filename": "IMG-018_contact_card_not_email.png",
+      "format": "PNG",
+      "scenario": "Control: ID/contact card (not an email) ending with 'Regards, HR'; phone + email must be detected, no exclusions",
+      "expected_subtypes": [
+        "PERSON_NAME",
+        "MOBILE_IN",
+        "EMAIL_ADDRESS"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [],
+      "expected_not_detected": [],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1000x620"
+    },
+    {
+      "test_id": "IMG-019",
+      "filename": "IMG-019_hindi_signature.png",
+      "format": "PNG",
+      "scenario": "Hindi closing (सादर) starts the signature; signature phone/email excluded; names still reported",
+      "expected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "count": 1
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "1100x780"
+    },
+    {
+      "test_id": "IMG-020",
+      "filename": "IMG-020_mobile_sig_delimiter.jpg",
+      "format": "JPEG",
+      "scenario": "Mobile mail screenshot: signature marked only by '-- ' delimiter and 'Sent from my iPhone'; phone/email excluded; name still reported",
+      "expected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "expected_behavior": "POSITIVE_DETECTION",
+      "expected_excluded": [
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "count": 1
+        }
+      ],
+      "expected_not_detected": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN"
+      ],
+      "test_group": "EMAIL_ZONE_EXCLUSION",
+      "ground_truth_status": "VERIFIED_SYNTHETIC",
+      "dimensions": "720x1280"
+    }
+  ]
+}

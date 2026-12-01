@@ -1,0 +1,6 @@
+C2 synthetic text fixture.
+Contact: Rhea Demo
+Email: rhea.demo@example.invalid
+PAN-like test pattern: ZZZZZ1234Z
+Address fixture: 123 Example Lane, Testville, ZZ 00000
+All content is fabricated for testing only.

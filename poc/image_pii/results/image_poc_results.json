@@ -1,0 +1,1459 @@
+{
+  "summary": {
+    "execution_timestamp": "2026-11-16T08:38:23Z",
+    "total_images_evaluated": 20,
+    "total_processing_time_seconds": 121.81,
+    "average_time_per_image_ms": 6090.4,
+    "classification_metrics": {
+      "true_positives": 16,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "status_distribution": {
+      "FULLY_SCANNED": 19,
+      "FAILED": 1
+    },
+    "total_pii_findings_detected": 38,
+    "findings_by_subtype": {
+      "AADHAAR": 1,
+      "PERSON_NAME": 16,
+      "PAN": 5,
+      "EMAIL_ADDRESS": 7,
+      "MOBILE_IN": 7,
+      "POSTAL_ADDRESS": 2
+    }
+  },
+  "results": [
+    {
+      "test_id": "IMG-001",
+      "filename": "IMG-001_aadhaar_card.png",
+      "format": "PNG",
+      "file_size_bytes": 34258,
+      "dimensions": "900x500",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 2,
+      "findings": [
+        {
+          "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+          "subtype": "AADHAAR",
+          "confidence": 0.99,
+          "rule_ids": [
+            "PII.GOV.AADHAAR.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "VALIDATOR",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-001_aadhaar_card.png",
+            "dimensions": "900x500",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-001_aadhaar_card.png",
+            "dimensions": "900x500",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 33,
+      "processing_time_ms": 37847.93,
+      "ground_truth_scenario": "Clear image containing an Aadhaar-like identifier with valid Verhoeff checksum",
+      "expected_subtypes": [
+        "AADHAAR",
+        "PERSON_NAME"
+      ],
+      "detected_subtypes": [
+        "AADHAAR",
+        "PERSON_NAME"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-001_aadhaar_card.png"
+    },
+    {
+      "test_id": "IMG-002",
+      "filename": "IMG-002_pan_form.jpg",
+      "format": "JPG",
+      "file_size_bytes": 73181,
+      "dimensions": "900x500",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 2,
+      "findings": [
+        {
+          "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+          "subtype": "PAN",
+          "confidence": 0.99,
+          "rule_ids": [
+            "PII.GOV.PAN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "VALIDATOR",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-002_pan_form.jpg",
+            "dimensions": "900x500",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-002_pan_form.jpg",
+            "dimensions": "900x500",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 26,
+      "processing_time_ms": 1114.62,
+      "ground_truth_scenario": "Image containing a PAN-like identifier (ABCDE1234F) on a tax declaration form",
+      "expected_subtypes": [
+        "PERSON_NAME",
+        "PAN"
+      ],
+      "detected_subtypes": [
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-002_pan_form.png"
+    },
+    {
+      "test_id": "IMG-003",
+      "filename": "IMG-003_mobile_contact.webp",
+      "format": "WEBP",
+      "file_size_bytes": 15146,
+      "dimensions": "850x480",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 3,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "EMAIL_ADDRESS",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.EMAIL.001"
+          ],
+          "detection_methods": [
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-003_mobile_contact.webp",
+            "dimensions": "850x480",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "MOBILE_IN",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.PHONE.IN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-003_mobile_contact.webp",
+            "dimensions": "850x480",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-003_mobile_contact.webp",
+            "dimensions": "850x480",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 21,
+      "processing_time_ms": 1277.81,
+      "ground_truth_scenario": "Image containing an Indian mobile number, email address, and person name",
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PERSON_NAME",
+        "MOBILE_IN"
+      ],
+      "detected_subtypes": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-003_mobile_contact.png"
+    },
+    {
+      "test_id": "IMG-004",
+      "filename": "IMG-004_multiple_pii.png",
+      "format": "PNG",
+      "file_size_bytes": 49823,
+      "dimensions": "1500x950",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 4,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "EMAIL_ADDRESS",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.EMAIL.001"
+          ],
+          "detection_methods": [
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-004_multiple_pii.png",
+            "dimensions": "1500x950",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+          "subtype": "PAN",
+          "confidence": 0.99,
+          "rule_ids": [
+            "PII.GOV.PAN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "VALIDATOR",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-004_multiple_pii.png",
+            "dimensions": "1500x950",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "MOBILE_IN",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.PHONE.IN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-004_multiple_pii.png",
+            "dimensions": "1500x950",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 0.98,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-004_multiple_pii.png",
+            "dimensions": "1500x950",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 22,
+      "processing_time_ms": 1642.03,
+      "ground_truth_scenario": "Comprehensive multi-field PII fixture (Name, Email, Mobile, PAN, Postal Address)",
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "POSTAL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME",
+        "PAN"
+      ],
+      "detected_subtypes": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-004_multiple_pii.png"
+    },
+    {
+      "test_id": "IMG-005",
+      "filename": "IMG-005_id_card_layout.tiff",
+      "format": "TIFF",
+      "file_size_bytes": 1800140,
+      "dimensions": "1000x600",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 5,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "EMAIL_ADDRESS",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.EMAIL.001"
+          ],
+          "detection_methods": [
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-005_id_card_layout.tiff",
+            "dimensions": "1000x600",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+          "subtype": "PAN",
+          "confidence": 0.99,
+          "rule_ids": [
+            "PII.GOV.PAN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "VALIDATOR",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-005_id_card_layout.tiff",
+            "dimensions": "1000x600",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "MOBILE_IN",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.PHONE.IN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-005_id_card_layout.tiff",
+            "dimensions": "1000x600",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 2,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-005_id_card_layout.tiff",
+            "dimensions": "1000x600",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "POSTAL_ADDRESS",
+          "confidence": 0.8,
+          "rule_ids": [
+            "PII.ADDRESS.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-005_id_card_layout.tiff",
+            "dimensions": "1000x600",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 35,
+      "processing_time_ms": 4599.6,
+      "ground_truth_scenario": "Staff identity badge with structured form layout, photo placeholder, and multiple PII fields",
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PAN",
+        "PERSON_NAME",
+        "MOBILE_IN"
+      ],
+      "detected_subtypes": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PAN",
+        "PERSON_NAME",
+        "POSTAL_ADDRESS"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-005_id_card_layout.png"
+    },
+    {
+      "test_id": "IMG-006",
+      "filename": "IMG-006_low_contrast_edge.bmp",
+      "format": "BMP",
+      "file_size_bytes": 1350054,
+      "dimensions": "900x500",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 3,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "EMAIL_ADDRESS",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.EMAIL.001"
+          ],
+          "detection_methods": [
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-006_low_contrast_edge.bmp",
+            "dimensions": "900x500",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+          "subtype": "PAN",
+          "confidence": 0.99,
+          "rule_ids": [
+            "PII.GOV.PAN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "VALIDATOR",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-006_low_contrast_edge.bmp",
+            "dimensions": "900x500",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-006_low_contrast_edge.bmp",
+            "dimensions": "900x500",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 24,
+      "processing_time_ms": 3089.26,
+      "ground_truth_scenario": "Low-contrast edge case (dark gray text on medium gray background) evaluating OCR sensitivity",
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PERSON_NAME",
+        "PAN"
+      ],
+      "detected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-006_low_contrast_edge.png"
+    },
+    {
+      "test_id": "IMG-007",
+      "filename": "IMG-007_rotated_exif.jpg",
+      "format": "JPG",
+      "file_size_bytes": 43297,
+      "dimensions": "500x900",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 2,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "EMAIL_ADDRESS",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.EMAIL.001"
+          ],
+          "detection_methods": [
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-007_rotated_exif.jpg",
+            "dimensions": "500x900",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-007_rotated_exif.jpg",
+            "dimensions": "500x900",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 23,
+      "processing_time_ms": 1287.93,
+      "ground_truth_scenario": "Rotated image with EXIF orientation tag 6 evaluating Pillow exif_transpose normalization",
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PERSON_NAME",
+        "PAN"
+      ],
+      "detected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PERSON_NAME"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-007_rotated_exif.png"
+    },
+    {
+      "test_id": "IMG-008",
+      "filename": "IMG-008_clean_negative.png",
+      "format": "PNG",
+      "file_size_bytes": 26363,
+      "dimensions": "1200x700",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 0,
+      "findings": [],
+      "ocr_tokens_extracted": 10,
+      "processing_time_ms": 4141.18,
+      "ground_truth_scenario": "Image containing ordinary non-sensitive technical text (Equipment inspection notice)",
+      "expected_subtypes": [],
+      "detected_subtypes": [],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-008_clean_negative.png"
+    },
+    {
+      "test_id": "IMG-009",
+      "filename": "IMG-009_invalid_checksums.png",
+      "format": "PNG",
+      "file_size_bytes": 42765,
+      "dimensions": "900x520",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 0,
+      "findings": [],
+      "ocr_tokens_extracted": 43,
+      "processing_time_ms": 3492.86,
+      "ground_truth_scenario": "Candidate numbers failing checksum validators (invalid Verhoeff, invalid PAN structure, invalid Luhn)",
+      "expected_subtypes": [],
+      "detected_subtypes": [],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-009_invalid_checksums.png"
+    },
+    {
+      "test_id": "IMG-010",
+      "filename": "IMG-010_corrupt_file.png",
+      "format": "PNG",
+      "file_size_bytes": 46,
+      "dimensions": "N/A",
+      "processing_status": "FAILED",
+      "ocr_status": "FAILED",
+      "pii_detection_status": "NOT_APPLICABLE",
+      "failure_code": "CORRUPT_UNREADABLE",
+      "failure_reason": "Failed to open image: cannot identify image file 'C:\\\\Users\\\\sagar\\\\OneDrive\\\\Desktop\\\\Test\\\\poc\\\\image_pii\\\\sample_data\\\\IMG-010_corrupt_file.png'",
+      "findings_count": 0,
+      "findings": [],
+      "ocr_tokens_extracted": 0,
+      "processing_time_ms": 254.41,
+      "ground_truth_scenario": "Corrupted/malformed image file evaluating graceful exception handling and failure recording",
+      "expected_subtypes": [],
+      "detected_subtypes": [],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-010_corrupt_file.png"
+    },
+    {
+      "test_id": "IMG-011",
+      "filename": "IMG-011_email_body_vs_signature.png",
+      "format": "PNG",
+      "file_size_bytes": 56990,
+      "dimensions": "1100x900",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 2,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "MOBILE_IN",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.PHONE.IN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-011_email_body_vs_signature.png",
+            "dimensions": "1100x900",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 3,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-011_email_body_vs_signature.png",
+            "dimensions": "1100x900",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 74,
+      "processing_time_ms": 4175.9,
+      "ground_truth_scenario": "Outlook email: phone in BODY must be detected; header emails and signature phone/email excluded",
+      "expected_subtypes": [
+        "PERSON_NAME",
+        "MOBILE_IN"
+      ],
+      "detected_subtypes": [
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 3
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-011_email_body_vs_signature.png"
+    },
+    {
+      "test_id": "IMG-012",
+      "filename": "IMG-012_email_header_only.png",
+      "format": "PNG",
+      "file_size_bytes": 33493,
+      "dimensions": "1100x700",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 1,
+      "findings": [
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-012_email_header_only.png",
+            "dimensions": "1100x700",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 50,
+      "processing_time_ms": 2589.65,
+      "ground_truth_scenario": "Gmail email: header addresses excluded; sender/recipient names still reported",
+      "expected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "detected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 3
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-012_email_header_only.png"
+    },
+    {
+      "test_id": "IMG-013",
+      "filename": "IMG-013_email_disclaimer_contacts.jpg",
+      "format": "JPG",
+      "file_size_bytes": 83421,
+      "dimensions": "1100x850",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 0,
+      "findings": [],
+      "ocr_tokens_extracted": 110,
+      "processing_time_ms": 7671.46,
+      "ground_truth_scenario": "Confidentiality notice (small font) containing an email and a mobile; both excluded",
+      "expected_subtypes": [],
+      "detected_subtypes": [],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "DISCLAIMER",
+          "reason": "EMAIL_DISCLAIMER",
+          "count": 1
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "DISCLAIMER",
+          "reason": "EMAIL_DISCLAIMER",
+          "count": 1
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-013_email_disclaimer_contacts.png"
+    },
+    {
+      "test_id": "IMG-014",
+      "filename": "IMG-014_signature_name_address.png",
+      "format": "PNG",
+      "file_size_bytes": 46827,
+      "dimensions": "1100x850",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 2,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "POSTAL_ADDRESS",
+          "confidence": 0.8,
+          "rule_ids": [
+            "PII.ADDRESS.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-014_signature_name_address.png",
+            "dimensions": "1100x850",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-014_signature_name_address.png",
+            "dimensions": "1100x850",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 60,
+      "processing_time_ms": 2172.62,
+      "ground_truth_scenario": "Signature with name, title, office address, phone, email: name + address still detected; phone/email excluded",
+      "expected_subtypes": [
+        "POSTAL_ADDRESS",
+        "PERSON_NAME"
+      ],
+      "detected_subtypes": [
+        "PERSON_NAME",
+        "POSTAL_ADDRESS"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-014_signature_name_address.png"
+    },
+    {
+      "test_id": "IMG-015",
+      "filename": "IMG-015_signature_with_pan.png",
+      "format": "PNG",
+      "file_size_bytes": 43215,
+      "dimensions": "1100x820",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 2,
+      "findings": [
+        {
+          "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+          "subtype": "PAN",
+          "confidence": 0.99,
+          "rule_ids": [
+            "PII.GOV.PAN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "VALIDATOR",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-015_signature_with_pan.png",
+            "dimensions": "1100x820",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-015_signature_with_pan.png",
+            "dimensions": "1100x820",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 47,
+      "processing_time_ms": 2110.61,
+      "ground_truth_scenario": "PAN placed inside a signature block: PAN must still be detected; phone/email excluded",
+      "expected_subtypes": [
+        "PERSON_NAME",
+        "PAN"
+      ],
+      "detected_subtypes": [
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-015_signature_with_pan.png"
+    },
+    {
+      "test_id": "IMG-016",
+      "filename": "IMG-016_thanks_mid_body_trap.png",
+      "format": "PNG",
+      "file_size_bytes": 41449,
+      "dimensions": "1100x800",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 3,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "EMAIL_ADDRESS",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.EMAIL.001"
+          ],
+          "detection_methods": [
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-016_thanks_mid_body_trap.png",
+            "dimensions": "1100x800",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "MOBILE_IN",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.PHONE.IN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-016_thanks_mid_body_trap.png",
+            "dimensions": "1100x800",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 2,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-016_thanks_mid_body_trap.png",
+            "dimensions": "1100x800",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 57,
+      "processing_time_ms": 4818.72,
+      "ground_truth_scenario": "'Thanks' appears mid-body before customer contacts; body phone + email must be detected (must not be mistaken for a signature)",
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PERSON_NAME",
+        "MOBILE_IN"
+      ],
+      "detected_subtypes": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 2
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-016_thanks_mid_body_trap.png"
+    },
+    {
+      "test_id": "IMG-017",
+      "filename": "IMG-017_thread_nested_signatures.png",
+      "format": "PNG",
+      "file_size_bytes": 89480,
+      "dimensions": "1100x920",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 2,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "MOBILE_IN",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.PHONE.IN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "CONTEXT"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-017_thread_nested_signatures.png",
+            "dimensions": "1100x920",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 2,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-017_thread_nested_signatures.png",
+            "dimensions": "1100x920",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 137,
+      "processing_time_ms": 4875.69,
+      "ground_truth_scenario": "3-message thread: every header and nested signature phone/email excluded; customer phone in a quoted BODY must still be detected",
+      "expected_subtypes": [
+        "PERSON_NAME",
+        "MOBILE_IN"
+      ],
+      "detected_subtypes": [
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 4
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 3
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 3
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-017_thread_nested_signatures.png"
+    },
+    {
+      "test_id": "IMG-018",
+      "filename": "IMG-018_contact_card_not_email.png",
+      "format": "PNG",
+      "file_size_bytes": 30166,
+      "dimensions": "1000x620",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 3,
+      "findings": [
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "EMAIL_ADDRESS",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.EMAIL.001"
+          ],
+          "detection_methods": [
+            "REGEX"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-018_contact_card_not_email.png",
+            "dimensions": "1000x620",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "CONTACT_DETAILS",
+          "subtype": "MOBILE_IN",
+          "confidence": 0.9,
+          "rule_ids": [
+            "PII.PHONE.IN.001"
+          ],
+          "detection_methods": [
+            "REGEX",
+            "CONTEXT"
+          ],
+          "match_count": 2,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-018_contact_card_not_email.png",
+            "dimensions": "1000x620",
+            "coordinates": "image_content"
+          }
+        },
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.IN.001"
+          ],
+          "detection_methods": [
+            "CONTEXT",
+            "REGEX",
+            "NER"
+          ],
+          "match_count": 2,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-018_contact_card_not_email.png",
+            "dimensions": "1000x620",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 28,
+      "processing_time_ms": 1337.93,
+      "ground_truth_scenario": "Control: ID/contact card (not an email) ending with 'Regards, HR'; phone + email must be detected, no exclusions",
+      "expected_subtypes": [
+        "EMAIL_ADDRESS",
+        "PERSON_NAME",
+        "MOBILE_IN"
+      ],
+      "detected_subtypes": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "exclusions": [],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-018_contact_card_not_email.png"
+    },
+    {
+      "test_id": "IMG-019",
+      "filename": "IMG-019_hindi_signature.png",
+      "format": "PNG",
+      "file_size_bytes": 45191,
+      "dimensions": "1100x780",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 1,
+      "findings": [
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-019_hindi_signature.png",
+            "dimensions": "1100x780",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 58,
+      "processing_time_ms": 4495.29,
+      "ground_truth_scenario": "Hindi closing (\u0938\u093e\u0926\u0930) starts the signature; signature phone/email excluded; names still reported",
+      "expected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "detected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "HEADER",
+          "reason": "EMAIL_HEADER",
+          "count": 2
+        },
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-019_hindi_signature.png"
+    },
+    {
+      "test_id": "IMG-020",
+      "filename": "IMG-020_mobile_sig_delimiter.jpg",
+      "format": "JPG",
+      "file_size_bytes": 41542,
+      "dimensions": "720x1280",
+      "processing_status": "FULLY_SCANNED",
+      "ocr_status": "FULLY_SCANNED",
+      "pii_detection_status": "FULLY_SCANNED",
+      "failure_code": null,
+      "failure_reason": null,
+      "findings_count": 1,
+      "findings": [
+        {
+          "category": "IDENTITY_PERSONAL_DETAILS",
+          "subtype": "PERSON_NAME",
+          "confidence": 1.0,
+          "rule_ids": [
+            "PII.NAME.NER.001"
+          ],
+          "detection_methods": [
+            "NER"
+          ],
+          "match_count": 1,
+          "location": {
+            "source_type": "IMAGE",
+            "relative_path": "sample_data/IMG-020_mobile_sig_delimiter.jpg",
+            "dimensions": "720x1280",
+            "coordinates": "image_content"
+          }
+        }
+      ],
+      "ocr_tokens_extracted": 39,
+      "processing_time_ms": 3246.96,
+      "ground_truth_scenario": "Mobile mail screenshot: signature marked only by '-- ' delimiter and 'Sent from my iPhone'; phone/email excluded; name still reported",
+      "expected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "detected_subtypes": [
+        "PERSON_NAME"
+      ],
+      "exclusions": [
+        {
+          "subtype": "EMAIL_ADDRESS",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        },
+        {
+          "subtype": "MOBILE_IN",
+          "zone": "SIGNATURE",
+          "reason": "EMAIL_SIGNATURE",
+          "count": 1
+        }
+      ],
+      "evaluation_verdict": "PASSED",
+      "visualization_artifact": "evidence/visualizations/VIS_IMG-020_mobile_sig_delimiter.png"
+    }
+  ]
+}

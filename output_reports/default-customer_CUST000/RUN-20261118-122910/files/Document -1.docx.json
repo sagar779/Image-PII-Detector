@@ -1,0 +1,14 @@
+{
+  "file": "Document -1.docx",
+  "status": "NO_PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "DOCX",
+    "size_bytes": 40356,
+    "text_extraction": null
+  },
+  "pii_found": [],
+  "excluded_by_policy": [],
+  "errors": []
+}

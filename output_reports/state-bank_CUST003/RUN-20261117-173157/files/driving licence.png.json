@@ -1,0 +1,27 @@
+{
+  "file": "driving licence.png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 1589349,
+    "dimensions": "1728x972",
+    "text_extraction": "TESSERACT"
+  },
+  "pii_found": [
+    {
+      "type": "PERSON_NAME",
+      "category": "IDENTITY_PERSONAL_DETAILS",
+      "count": 2,
+      "confidence": 0.99,
+      "detected_by": [
+        "CONTEXT",
+        "REGEX",
+        "NER"
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

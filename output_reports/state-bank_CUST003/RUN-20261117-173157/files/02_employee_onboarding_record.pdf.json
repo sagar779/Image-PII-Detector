@@ -1,0 +1,82 @@
+{
+  "file": "02_employee_onboarding_record.pdf",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "PDF",
+    "size_bytes": 55765,
+    "pages": 1,
+    "text_extraction": "NATIVE_TEXT"
+  },
+  "pii_found": [
+    {
+      "type": "EMAIL_ADDRESS",
+      "category": "CONTACT_DETAILS",
+      "count": 2,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX"
+      ],
+      "pages": [
+        1
+      ]
+    },
+    {
+      "type": "IFSC",
+      "category": "FINANCIAL_PAYMENT_DETAILS",
+      "count": 1,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX",
+        "VALIDATOR"
+      ],
+      "pages": [
+        1
+      ]
+    },
+    {
+      "type": "MOBILE_IN",
+      "category": "CONTACT_DETAILS",
+      "count": 3,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX",
+        "CONTEXT"
+      ],
+      "pages": [
+        1
+      ]
+    },
+    {
+      "type": "PAN",
+      "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+      "count": 1,
+      "confidence": 0.99,
+      "detected_by": [
+        "REGEX",
+        "VALIDATOR",
+        "CONTEXT"
+      ],
+      "pages": [
+        1
+      ]
+    },
+    {
+      "type": "PERSON_NAME",
+      "category": "IDENTITY_PERSONAL_DETAILS",
+      "count": 4,
+      "confidence": 0.99,
+      "detected_by": [
+        "CONTEXT",
+        "REGEX",
+        "NER"
+      ],
+      "pages": [
+        1
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

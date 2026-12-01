@@ -1,0 +1,205 @@
+{
+  "run_id": "RUN-20261117-173157",
+  "customer": {
+    "name": "State Bank",
+    "id": "CUST003"
+  },
+  "scan_target": "Test_Data",
+  "started_at": "2026-11-17T17:32:03+05:30",
+  "completed_at": "2026-11-17T18:21:55+05:30",
+  "status": "PII_DETECTED",
+  "totals": {
+    "files_scanned": 18,
+    "pii_detected": 16,
+    "no_pii_detected": 2,
+    "inconclusive": 0,
+    "scan_failed": 0,
+    "not_supported": 0
+  },
+  "pii_by_type": {
+    "AADHAAR": 30,
+    "EMAIL_ADDRESS": 16,
+    "IFSC": 5,
+    "MOBILE_IN": 18,
+    "PAN": 4,
+    "PAYMENT_CARD": 7,
+    "PERSON_NAME": 26,
+    "POSTAL_ADDRESS": 2
+  },
+  "files": [
+    {
+      "file": "01_personal_bank_statement.pdf",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "IFSC",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "report": "files/01_personal_bank_statement.pdf.json"
+    },
+    {
+      "file": "02_employee_onboarding_record.pdf",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "IFSC",
+        "MOBILE_IN",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "report": "files/02_employee_onboarding_record.pdf.json"
+    },
+    {
+      "file": "03_patient_intake_summary.pdf",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME",
+        "POSTAL_ADDRESS"
+      ],
+      "report": "files/03_patient_intake_summary.pdf.json"
+    },
+    {
+      "file": "04_mobile_service_invoice.pdf",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "report": "files/04_mobile_service_invoice.pdf.json"
+    },
+    {
+      "file": "05_rental_application_summary.pdf",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "report": "files/05_rental_application_summary.pdf.json"
+    },
+    {
+      "file": "Addhar card.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "AADHAAR",
+        "EMAIL_ADDRESS",
+        "PAYMENT_CARD"
+      ],
+      "report": "files/Addhar card.png.json"
+    },
+    {
+      "file": "Generated image 1 (1).png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PERSON_NAME",
+        "POSTAL_ADDRESS"
+      ],
+      "report": "files/Generated image 1 (1).png.json"
+    },
+    {
+      "file": "Generated image 1 (2).png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "report": "files/Generated image 1 (2).png.json"
+    },
+    {
+      "file": "Generated image 2.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "MOBILE_IN",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "report": "files/Generated image 2.png.json"
+    },
+    {
+      "file": "addhar card 2.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "AADHAAR"
+      ],
+      "report": "files/addhar card 2.png.json"
+    },
+    {
+      "file": "bank pass book 2.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "IFSC",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "report": "files/bank pass book 2.png.json"
+    },
+    {
+      "file": "bank pass book.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "IFSC",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "report": "files/bank pass book.png.json"
+    },
+    {
+      "file": "bank statement.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "IFSC",
+        "MOBILE_IN",
+        "PERSON_NAME"
+      ],
+      "report": "files/bank statement.png.json"
+    },
+    {
+      "file": "driving licence.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "PERSON_NAME"
+      ],
+      "report": "files/driving licence.png.json"
+    },
+    {
+      "file": "image_9.png",
+      "status": "NO_PII_DETECTED",
+      "pii_types": [],
+      "report": "files/image_9.png.json"
+    },
+    {
+      "file": "pan card.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "EMAIL_ADDRESS",
+        "PAN",
+        "PERSON_NAME"
+      ],
+      "report": "files/pan card.png.json"
+    },
+    {
+      "file": "passport.png",
+      "status": "NO_PII_DETECTED",
+      "pii_types": [],
+      "report": "files/passport.png.json"
+    },
+    {
+      "file": "voter id card.png",
+      "status": "PII_DETECTED",
+      "pii_types": [
+        "PERSON_NAME"
+      ],
+      "report": "files/voter id card.png.json"
+    }
+  ]
+}

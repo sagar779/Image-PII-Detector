@@ -1,0 +1,33 @@
+# Radon C2 (Privacy Data Mapper) - Pinned Dependencies Manifest
+# Python 3.10+ / 3.14 compatible
+
+# Core Document & Office Formats
+python-docx==1.1.2
+openpyxl==3.1.5
+python-pptx==1.0.2
+pypdf==5.3.1
+pypdfium2==4.30.1
+xlrd==2.0.1
+olefile==0.47
+
+# Image & OCR
+Pillow==11.1.0
+pytesseract==0.3.13
+
+# Audio / Speech-to-Text
+openai-whisper==20240930
+torch>=2.0.0
+numpy>=1.24.0
+
+# Person-name NER (images); model weights pre-downloaded, loaded offline
+gliner==0.2.30
+# transformers' bundled sentencepiece proto needs runtime >= its gencode (7.36.1)
+protobuf>=7.36.1
+
+# Configuration & Utilities
+PyYAML==6.0.2
+
+# Testing & Verification
+pytest==9.1.1
+pytest-asyncio>=0.24.0
+anyio>=4.8.0

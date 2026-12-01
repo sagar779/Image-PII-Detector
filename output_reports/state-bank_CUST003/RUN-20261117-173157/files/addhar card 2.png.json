@@ -1,0 +1,26 @@
+{
+  "file": "addhar card 2.png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 959895,
+    "dimensions": "720x1280",
+    "text_extraction": "VLM_OCR"
+  },
+  "pii_found": [
+    {
+      "type": "AADHAAR",
+      "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+      "count": 1,
+      "confidence": 0.95,
+      "detected_by": [
+        "REGEX",
+        "VALIDATOR"
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

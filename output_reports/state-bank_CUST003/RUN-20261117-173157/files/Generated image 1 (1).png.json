@@ -1,0 +1,72 @@
+{
+  "file": "Generated image 1 (1).png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 1616526,
+    "dimensions": "1448x1086",
+    "text_extraction": "TESSERACT"
+  },
+  "pii_found": [
+    {
+      "type": "EMAIL_ADDRESS",
+      "category": "CONTACT_DETAILS",
+      "count": 1,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX"
+      ]
+    },
+    {
+      "type": "MOBILE_IN",
+      "category": "CONTACT_DETAILS",
+      "count": 1,
+      "confidence": 0.9,
+      "detected_by": [
+        "REGEX",
+        "CONTEXT"
+      ]
+    },
+    {
+      "type": "PERSON_NAME",
+      "category": "IDENTITY_PERSONAL_DETAILS",
+      "count": 1,
+      "confidence": 0.99,
+      "detected_by": [
+        "CONTEXT",
+        "REGEX",
+        "NER"
+      ]
+    },
+    {
+      "type": "POSTAL_ADDRESS",
+      "category": "CONTACT_DETAILS",
+      "count": 1,
+      "confidence": 0.8,
+      "detected_by": [
+        "CONTEXT",
+        "REGEX"
+      ]
+    }
+  ],
+  "excluded_by_policy": [
+    {
+      "type": "EMAIL_ADDRESS",
+      "zone": "HEADER",
+      "count": 3
+    },
+    {
+      "type": "EMAIL_ADDRESS",
+      "zone": "SIGNATURE",
+      "count": 1
+    },
+    {
+      "type": "MOBILE_IN",
+      "zone": "SIGNATURE",
+      "count": 1
+    }
+  ],
+  "errors": []
+}

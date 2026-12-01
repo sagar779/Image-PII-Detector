@@ -1,0 +1,26 @@
+{
+  "file": "passport.png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 139560,
+    "dimensions": "298x671",
+    "text_extraction": "VLM_OCR"
+  },
+  "pii_found": [
+    {
+      "type": "PASSPORT",
+      "category": "GOVERNMENT_OFFICIAL_IDENTIFIERS",
+      "count": 1,
+      "confidence": 0.85,
+      "detected_by": [
+        "REGEX",
+        "CONTEXT"
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

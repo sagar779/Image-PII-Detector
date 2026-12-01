@@ -1,0 +1,27 @@
+{
+  "file": "voter id card.png",
+  "status": "PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 226502,
+    "dimensions": "400x350",
+    "text_extraction": "VLM_OCR"
+  },
+  "pii_found": [
+    {
+      "type": "PERSON_NAME",
+      "category": "IDENTITY_PERSONAL_DETAILS",
+      "count": 2,
+      "confidence": 0.93,
+      "detected_by": [
+        "CONTEXT",
+        "REGEX",
+        "NER"
+      ]
+    }
+  ],
+  "excluded_by_policy": [],
+  "errors": []
+}

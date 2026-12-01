@@ -1,0 +1,16 @@
+2026-11-18 12:29:19,621 INFO    c2.run: ================================================================
+2026-11-18 12:29:19,621 INFO    c2.run:   Privacy Data Mapper (C2) - Image / Document PII Scan
+2026-11-18 12:29:19,621 INFO    c2.run: ================================================================
+2026-11-18 12:29:19,621 INFO    c2.run: Customer:  Default Customer (CUST000)
+2026-11-18 12:29:19,622 INFO    c2.run: Run ID:    RUN-20261118-122910
+2026-11-18 12:29:19,622 INFO    c2.run: Target:    Document -1.docx
+2026-11-18 12:29:19,622 INFO    c2.run: ----------------------------------------------------------------
+2026-11-18 12:29:19,630 INFO    c2.run: Discovered 1 file(s)
+2026-11-18 12:29:19,904 INFO    c2.run: [1/1] Document -1.docx -> NO_PII_DETECTED (0.3s)
+2026-11-18 12:29:20,084 INFO    c2.run: ----------------------------------------------------------------
+2026-11-18 12:29:20,084 INFO    c2.run: RESULT:    NO_PII_DETECTED
+2026-11-18 12:29:20,084 INFO    c2.run: Files:     1 scanned | 0 PII_DETECTED | 1 NO_PII_DETECTED | 0 INCONCLUSIVE | 0 SCAN_FAILED
+2026-11-18 12:29:20,084 INFO    c2.run: Duration:  0.5s
+2026-11-18 12:29:20,084 INFO    c2.run: Report:    C:\Users\sagar\OneDrive\Desktop\Test\output_reports\default-customer_CUST000\RUN-20261118-122910\summary.json
+2026-11-18 12:29:20,084 INFO    c2.run: Log:       C:\Users\sagar\OneDrive\Desktop\Test\logs\default-customer_CUST000\RUN-20261118-122910.log
+2026-11-18 12:29:20,084 INFO    c2.run: ================================================================

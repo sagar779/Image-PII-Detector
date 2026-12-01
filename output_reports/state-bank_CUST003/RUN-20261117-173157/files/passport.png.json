@@ -1,0 +1,15 @@
+{
+  "file": "passport.png",
+  "status": "NO_PII_DETECTED",
+  "scan_state": "FULLY_SCANNED",
+  "note": null,
+  "file_info": {
+    "type": "IMAGE",
+    "size_bytes": 139560,
+    "dimensions": "298x671",
+    "text_extraction": null
+  },
+  "pii_found": [],
+  "excluded_by_policy": [],
+  "errors": []
+}
